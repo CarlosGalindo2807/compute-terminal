@@ -101,6 +101,10 @@ When updating, change the "Latest revision" date at the top of the file and add
 a one-line entry below describing the change. Do **not** date-stamp this file's
 filename — it should always be the current state of the matrix.
 
+### Loop guard for the index-architect weekly routine
+
+Before opening a new proposal, **also check open PRs** via `gh pr list --state open --search "index-architect"`, not just `docs/research/proposals/` on `main`. A proposal PR that has been opened but not merged does **not** appear in the proposals directory on `main`, so a naive re-read of this file's priority queue will re-pick the same top P0 target forever. Between 2026-11-02 and 2026-12-03, the routine opened 10 consecutive weekly PRs proposing substantively the same P7 + P8 self-classification + hierarchy edit (`#51`, `#52`, `#53`, `#55`, `#56`, `#57`, `#59`, `#60`; plus the closed `#54`). If the top P0 item in the priority queue already has an open, unmerged proposal PR by this routine against it, **skip it and work the next P0** — the next P0 after P7/P8 is **P3 + P5** (COI disclosure + single-administrator acknowledgment on `/methodology`), then **P1** (Committee member naming — one-line SQL / docs edit, Roadmap B7), then **P16** (complaints email + SLA, pending a public mailbox).
+
 ### Revision log
 
 - **2026-05-10** — Initial population. 19 rows × 4 categories. 5 rows P0, 11 rows P1, 1 row P2, 2 rows n/a. One row each (P11, P6) `compliant`. (index-architect first run.)
