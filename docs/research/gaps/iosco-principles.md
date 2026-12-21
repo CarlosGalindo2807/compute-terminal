@@ -1,7 +1,9 @@
 # Gap matrix — IOSCO Principles for Financial Benchmarks vs CTI v1.0
 
 **Living document.** Updated in place as our state changes. Latest revision:
-2026-05-12 (P7 row + queue updated after the listings-vs-transactions note).
+2026-12-21 (P16 row closed by `docs/governance/complaints.md`; STOP annotation
+on P0 item 4 restored from PR #39 since `main` is still frozen and the P7/P8
+proposal pile has grown to 40+ open PRs — see revision log).
 
 **Companion note:** [`docs/research/notes/2026-05-10-iosco-principles-applied-to-cti.md`](../notes/2026-05-10-iosco-principles-applied-to-cti.md)
 — full prose, citations, and reasoning behind every row below.
@@ -54,7 +56,7 @@
 
 | # | Principle | CTI status | Evidence today | Specific gap | Priority | Owner / Action |
 |---|---|---|---|---|---|---|
-| P16 | Complaints procedures | gap | None. | No complaints process. | P0 | Public email + 30-day-response SLA published on `/methodology`. |
+| P16 | Complaints procedures | partial (pending merge) | Draft policy at [`docs/governance/complaints.md`](../../governance/complaints.md) — publicised channel `complaints@computeterminal.io`, 2-business-day acknowledgement, 30-calendar-day substantive response, non-retaliation clause, 7-year record retention, redaction discipline, escalation path. Written procedure per IOSCO FR07/13 P16 / EU BMR Art. 9(1). | Alias needs provisioning; published link from `/methodology` is still pending (Roadmap B8 surface). On merge, status moves to `compliant`. | P0 → closed on merge | This file. Follow-up: provision the `complaints@` alias; add link from `/methodology` in the B8 notice-page PR. |
 | P17 | Audits | partial | Data retained: `price_snapshots`, `index_values_daily`, `system_events` are permanent and version-stamped. | No external audit (Big Four or equivalent) yet engaged. PITR not enabled (Supabase free tier). | P2 | (a) Roadmap C13 — Supabase Pro for PITR. (b) External audit engagement deferred until ≥ 12 months of data — set calendar reminder for 2027-04-29. |
 | P18 | Audit trail | partial | `methodology_versions` and `methodology_changes` log methodology decisions; `index_values_daily.methodology_version` stamps every published value; per-snapshot `is_outlier` and `provider_reliability_score` retained. | No durable record of *Committee deliberations* — minutes that explain why a methodology change was approved or rejected. | P1 | `docs/committee-minutes/` directory; commit-on-decision discipline; proposal template's "Committee deliberation prompt" already feeds into this. |
 | P19 | Cooperation with regulatory authorities | n/a until regulated | CTI is not an ESMA-registered or FCA-supervised benchmark today. | Non-applicability not yet documented. | — | One-paragraph note on `/methodology` stating regulatory status and the conditional commitment. |
@@ -66,10 +68,21 @@
 Ordered by effort × leverage. P0 first, then P1, with the dependent items grouped.
 
 **P0 (do these before any external "we are IOSCO-aligned" claim):**
-1. P3 / P5 — Conflict-of-interest disclosure + single-administrator declaration on `/methodology`. *Half-day docs work.*
+1. P3 / P5 — Conflict-of-interest disclosure + single-administrator declaration on `/methodology`. *Half-day docs work. Draft policy exists on branch `index-architect/2026-10-22-coi-single-admin-governance` ([PR #48](https://github.com/CarlosGalindo2807/compute-terminal/pull/48)) — not yet merged.*
 2. P1 — Name the founding Committee member (Roadmap B7). *Five-minute UPDATE.*
-3. P16 — Publish complaints email + SLA on `/methodology`. *Half-day docs work, dependent on email mailbox.*
-4. P7 + P8 — Proposal for the `/methodology` "published-quote benchmark" self-classification + data-input hierarchy subsection. *Research done ([note](../notes/2026-05-12-listings-vs-transactions-iosco-p7.md)); next step is the proposal-format doc, then a PR editing the hard-limit `/methodology` page. Closes two quality-pillar gaps in one edit.*
+3. P16 — Publish complaints email + SLA. *Policy drafted this run at [`docs/governance/complaints.md`](../../governance/complaints.md). Closes on this PR's merge. The link from `/methodology` is still pending (Roadmap B8 notice-page work).*
+4. 🛑 **STOP — do not draft another P7/P8 proposal.** Research is done (see
+   [`notes/2026-05-12-listings-vs-transactions-iosco-p7.md`](../notes/2026-05-12-listings-vs-transactions-iosco-p7.md)) and **40+ open index-architect PRs already propose the published-quote
+   self-classification + data-input hierarchy** ([PRs #8–#64](https://github.com/CarlosGalindo2807/compute-terminal/pulls?q=is%3Apr+author%3A%40me+P7)). `main` has been frozen at commit
+   `1e55085` since 2026-05-12, so every scheduled session reading `main`
+   correctly re-identifies this as "the single most valuable next task" and
+   produces yet another duplicate. The unblocker is **not** another proposal:
+   it is for @CarlosGalindo2807 to pick one of the existing PRs (candidates:
+   #64 — most recent, narrowest; #46 — narrow; #45 — bundles P14+P19 n/a;
+   #42 — well-cited) and approve / request-changes / reject, and to
+   bulk-close the rest. Full diagnosis in [PR #39's note](https://github.com/CarlosGalindo2807/compute-terminal/pull/39).
+   **Future routine runs that see this annotation on `main` should skip P7/P8
+   entirely** and pick from items 1, 2, 3, or the P1 queue below.
 
 **P1 (do these before audit-readiness conversation):**
 5. P2 — Third-party dependency map.
@@ -105,3 +118,4 @@ filename — it should always be the current state of the matrix.
 
 - **2026-05-10** — Initial population. 19 rows × 4 categories. 5 rows P0, 11 rows P1, 1 row P2, 2 rows n/a. One row each (P11, P6) `compliant`. (index-architect first run.)
 - **2026-05-12** — P7 row rewritten after [`notes/2026-05-12-listings-vs-transactions-iosco-p7.md`](../notes/2026-05-12-listings-vs-transactions-iosco-p7.md): inputs reclassified as firm executable quotes (≈ BMR "committed quotes"), three-track response mapped (A: self-classify + hierarchy on `/methodology` — P0, needs proposal; B: invoice anchor + reconciliation — P1, infra; C: scaled quorum — P1, methodology-class). P8 action bundled into the same `/methodology` proposal. Priority-queue P0 item 4 updated from "write the research note" to "write the proposal". (index-architect third run.)
+- **2026-12-21** — P16 row moves from `gap` to `partial (pending merge)` on the strength of [`docs/governance/complaints.md`](../../governance/complaints.md) drafted this run (closes on merge). P0 queue item 4 (P7/P8) updated with a 🛑 STOP annotation: 40+ duplicate proposals now open on the same substance, `main` still frozen at `1e55085` from 2026-05-12, so every session rediscovers the item as top-of-queue; future routine runs are instructed to skip P7/P8 and work the P0 queue items 1–3 or the P1 list instead. P0 item 1 (P3/P5) gains a pointer to PR #48's still-open draft so later runs don't re-draft that either. (index-architect Nth run — the task fired 2026-12-21 06:01 UTC.)

@@ -5,6 +5,7 @@ out/
 dist/
 build/
 .turbo/
+*.tsbuildinfo
 coverage/
 *.log
 .DS_Store
