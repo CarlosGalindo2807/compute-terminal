@@ -1,7 +1,7 @@
 # Gap matrix — IOSCO Principles for Financial Benchmarks vs CTI v1.0
 
 **Living document.** Updated in place as our state changes. Latest revision:
-2026-05-12 (P7 row + queue updated after the listings-vs-transactions note).
+2026-12-28 (proposal drafted for P7 + P8 — see revision log).
 
 **Companion note:** [`docs/research/notes/2026-05-10-iosco-principles-applied-to-cti.md`](../notes/2026-05-10-iosco-principles-applied-to-cti.md)
 — full prose, citations, and reasoning behind every row below.
@@ -105,3 +105,4 @@ filename — it should always be the current state of the matrix.
 
 - **2026-05-10** — Initial population. 19 rows × 4 categories. 5 rows P0, 11 rows P1, 1 row P2, 2 rows n/a. One row each (P11, P6) `compliant`. (index-architect first run.)
 - **2026-05-12** — P7 row rewritten after [`notes/2026-05-12-listings-vs-transactions-iosco-p7.md`](../notes/2026-05-12-listings-vs-transactions-iosco-p7.md): inputs reclassified as firm executable quotes (≈ BMR "committed quotes"), three-track response mapped (A: self-classify + hierarchy on `/methodology` — P0, needs proposal; B: invoice anchor + reconciliation — P1, infra; C: scaled quorum — P1, methodology-class). P8 action bundled into the same `/methodology` proposal. Priority-queue P0 item 4 updated from "write the research note" to "write the proposal". (index-architect third run.)
+- **2026-12-28** — Proposal drafted for P0 item 4 (P7 + P8): [`proposals/2026-12-28-methodology-p7-p8-self-classification.md`](../proposals/2026-12-28-methodology-p7-p8-self-classification.md), paired with a new codebase reference map at [`docs/methodology-input-data.md`](../../methodology-input-data.md). No status transition on P7 or P8 yet — the proposal is awaiting Committee review (@CarlosGalindo2807) and the follow-on PR that edits `apps/web/app/methodology/page.tsx`. On that PR's merge: P7 → `partial — hierarchy published; invoice reconciliation pending`, P8 → `compliant`. (index-architect fourth run.)
